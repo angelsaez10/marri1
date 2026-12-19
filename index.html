@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Marri Restaurante · Nerja</title>
+<meta name="claude:search" content="Propuesta de rediseño de la web de Marri Restaurante, un restaurante en la Plaza de España de Nerja. Permite ver horarios, reservar mesa con un formulario y ver la ubicación en un mapa. Diseño mediterráneo en azul marino, azulejo y limón.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="#inicio">Marri</a>
+  <nav><a href="#esencia">El restaurante</a><a href="#horarios">Horarios</a><a href="#ubicacion">Cómo llegar</a><a class="btn" href="#reservas">Reservar mesa</a></nav>
+</header>
+
+<main id="inicio">
+<div class="hero">
+  <div class="sun" aria-hidden="true"></div>
+  <h1>Marri</h1>
+  <p>Cocina honesta, producto cuidado, en el corazón de Nerja.</p>
+  <small>Plaza de España, Nerja</small>
+  <a class="btn" href="#reservas">Reservar mesa</a>
+  <svg class="tiles" viewBox="0 0 640 64" preserveAspectRatio="none" aria-hidden="true">
+    <defs><pattern id="t" width="64" height="64" patternUnits="userSpaceOnUse"><rect width="64" height="64" fill="#1d4f91"/><path d="M32 4 60 32 32 60 4 32Z" fill="#eef1ec"/><path d="M32 16 48 32 32 48 16 32Z" fill="#1d4f91"/><circle cx="32" cy="32" r="6" fill="#e9c24a"/></pattern></defs>
+    <rect width="640" height="64" fill="url(#t)"/>
+  </svg>
+</div>
+
+<section id="esencia">
+  <div class="wrap">
+    <div class="two">
+      <div>
+        <h2>Una mesa sin prisas</h2>
+        <p>En Marri entendemos la gastronomía como un punto de encuentro: respeto por el producto y cercanía en el trato en cada servicio.</p>
+        <p>Trabajamos con turnos cuidados de mediodía y noche para que cada elaboración llegue a la mesa en su punto exacto, en una atmósfera íntima y personal.</p>
+      </div>
+      <div class="hours" id="horarios">
+        <h3>Horarios</h3>
+        <dl>
+          <div class="off"><dt>Lunes</dt><dd>Cerrado</dd></div>
+          <div><dt>Martes a sábado</dt><dd>13:15 – 14:45<br>19:15 – 21:15</dd></div>
+          <div><dt>Domingo</dt><dd>13:15 – 14:45<br>Noche cerrado</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="pillars">
+      <div><h3>Producto</h3><p>Elaboraciones pensadas desde la materia prima.</p></div>
+      <div><h3>Trato</h3><p>Cercano y atento, sin protocolo innecesario.</p></div>
+      <div><h3>Ritmo</h3><p>Dos turnos al día para servir cada plato en su punto.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="reservas">
+  <div class="wrap">
+    <h2>Reserva tu mesa</h2>
+    <form id="rf" novalidate>
+      <div class="field"><span id="dpl">Fecha</span><button type="button" class="dpb" id="dpb" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="dpl dpb">Elige un día</button><input type="hidden" id="fecha"><div class="cal" id="cal" role="dialog" aria-label="Elegir fecha"></div></div>
+      <label>Comensales<select id="pax"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+      <label class="full">Hora<select id="hora" required></select></label>
+      <p class="hint" id="hint">Elige una fecha para ver las horas disponibles.</p>
+      <fieldset class="full opts"><legend>¿Cómo quieres comer?</legend><div class="optg">
+        <label class="opt"><input type="radio" name="menu" value="menú degustación"><span><b>Menú degustación</b><small>Elige el menú completo.</small></span></label>
+        <label class="opt"><input type="radio" name="menu" value="a la carta"><span><b>A la carta</b><small>Elige tus platos.</small></span></label>
+        <label class="opt"><input type="radio" name="menu" value="lo decido en el restaurante" checked><span><b>Lo decido allí</b><small>Lo decides al llegar.</small></span></label>
+      </div></fieldset>
+      <label>Nombre<input type="text" id="nombre" autocomplete="name" required></label>
+      <label>Teléfono<input type="tel" id="tel" autocomplete="tel" required></label>
+      <label class="full">Correo electrónico<input type="email" id="mail" autocomplete="email" required></label>
+      <div class="full"><button class="btn" type="submit">Confirmar reserva</button></div>
+    </form>
+    <div class="ok" id="ok" role="status"><h3>Reserva recibida</h3><p id="okt"></p></div>
+  </div>
+</section>
+
+<section id="ubicacion">
+  <div class="wrap two">
+    <div class="map">
+      <svg viewBox="0 0 520 380" role="img" aria-label="Mapa esquemático: Marri en la Plaza de España, Nerja">
+        <rect width="520" height="380" fill="#10303f"/>
+        <path d="M0 300C90 280 140 320 240 305S430 270 520 300V380H0Z" fill="#1d4f91" opacity=".55"/>
+        <g stroke="#2a5a70" stroke-width="14" fill="none" stroke-linecap="round"><path d="M-10 120H540"/><path d="M130 -10V300"/><path d="M380 -10V300"/><path d="M130 220C220 200 300 240 380 210"/></g>
+        <g stroke="#10303f" stroke-width="2" fill="none"><path d="M-10 120H540"/><path d="M130 -10V300"/><path d="M380 -10V300"/></g>
+        <rect x="190" y="150" width="130" height="50" fill="#14405a"/>
+        <text x="255" y="180" fill="#a3b6bf" font-size="13" text-anchor="middle" font-family="DM Sans,sans-serif">Plaza de España</text>
+        <circle cx="255" cy="120" r="30" fill="#e9c24a" opacity=".25"/>
+        <path d="M255 134C243 118 238 110 238 103a17 17 0 0 1 34 0c0 7-5 15-17 31Z" fill="#e9c24a"/><circle cx="255" cy="103" r="6" fill="#0d2230"/>
+        <text x="255" y="355" fill="#a3b6bf" font-size="13" text-anchor="middle" font-family="DM Sans,sans-serif">Mar Mediterráneo</text>
+      </svg>
+    </div>
+    <div class="addr">
+      <h2>Cómo llegar</h2>
+      <h3>Marri Restaurante</h3>
+      <p>Plaza de España, Local 1, Edificio 5A<br>29780 Nerja, Málaga</p>
+      <a class="btn" href="https://maps.google.com/maps?q=Plaza%20de%20Espa%C3%B1a%2C%2029780%20Nerja%2C%20M%C3%A1laga" target="_blank" rel="noopener">Abrir en Google Maps</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer>© 2026 Marri Restaurante. Plaza de España, Nerja, Málaga.</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
